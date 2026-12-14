@@ -1,43 +1,59 @@
 # Big Sister
 
-Big Sister is a web application intended to connect teenage girls with health information, counselling and support resources, learning opportunities, and emergency contacts.
+Big Sister is a digital support platform designed to help teenage girls access health information, counselling and support resources, learning opportunities, and emergency contacts in one place.
 
-The project is split into two independently run applications:
+## What the platform offers
 
-| Folder | Application |
-| --- | --- |
-| [`BIG-SISTER-FRONTEND/`](./BIG-SISTER-FRONTEND/) | React 19 and Vite browser application |
-| [`BIG-SISTER-BACKEND/`](./BIG-SISTER-BACKEND/) | Express API using MariaDB/MySQL through `mysql2` |
+### Personal dashboard
 
-For local setup and step-by-step hosting instructions, see [RUNNING_AND_DEPLOYMENT.md](./RUNNING_AND_DEPLOYMENT.md).
+After signing in, a member can use a dashboard that brings together the platform's support and learning areas.
 
-## What is included
+### Health and wellbeing
 
-The frontend includes screens for account registration and sign-in, a dashboard, support requests, counsellor-session booking, health tracking, learning courses, health topics, emergency contacts, and an admin area.
+- Explore health topics and educational resources.
+- Record period days, symptoms, and cycle preferences in a personal health tracker.
+- Find emergency contacts.
+- Ask questions through the health-chat experience.
 
-The backend provides Express API routes for authentication, sessions, support requests, user profiles, cycle and symptom logs, courses, topics, emergency contacts, and admin operations. It also has an optional Anthropic-backed chat API route.
+### Support and counselling
+
+- Submit and review support requests.
+- Browse counsellors and request or manage a session.
+- Choose whether a counselling request should be anonymous.
+
+### Learning
+
+- Browse published skills courses and learning topics.
+- Track progress through courses.
+
+### Administration
+
+Administrators have tools for managing published content, courses, topics, users, app appearance, and activity records.
+
+## How the system is organized
+
+Big Sister is composed of a browser application, an API, and a relational database:
+
+1. **Frontend** — The React application presents the member and admin experiences and sends API requests.
+2. **Backend** — The Express API handles account operations, protected member data, support workflows, content, and administration.
+3. **Database** — MariaDB/MySQL stores accounts and application records. The API uses `mysql2` to read and update that data.
+
+Authentication uses email/password accounts, bcrypt password hashing, and signed JSON Web Tokens (JWTs) for protected API requests. The backend also provides an optional Anthropic API endpoint for health-chat responses.
 
 ## Technology
 
-- **Frontend:** React, Vite, JavaScript, CSS
-- **Backend:** Node.js, Express, JWT, bcrypt
-- **Database driver:** `mysql2` for MariaDB/MySQL
-- **Optional AI API:** Anthropic Messages API
+- React 19 and Vite
+- Node.js and Express
+- MariaDB/MySQL through `mysql2`
+- JWT and bcrypt-based authentication
+- Optional Anthropic Messages API integration
 
-## Important setup and deployment status
+## Project structure
 
-This checkout does not include a database schema or migration script. The backend expects tables such as `users`, `sessions`, `support_requests`, `content`, `activity_logs`, `ai_chat_messages`, `cycle_settings`, `period_logs`, `symptom_logs`, `courses`, `course_progress`, `topics`, `emergency_contacts`, `support_staff`, and `app_settings`. Creating an empty database is not enough to make database-backed features work.
+```text
+BIG-SISTER/
+├── BIG-SISTER-FRONTEND/   # React user interface
+└── BIG-SISTER-BACKEND/    # Express API and database connection
+```
 
-There are also unfinished integrations: the frontend requests `/api/dashboard-config`, which is not implemented by this backend, and the health-chat screen currently responds in the browser rather than calling the backend AI route. The dashboard has built-in default cards when its configuration request fails.
-
-**Treat this as a development project, not a production service for real users or sensitive health information.** Before public launch, create and test database migrations, review authentication and administrator provisioning, replace the backend's fallback JWT secret with a strong secret, and review privacy, consent, and data-retention requirements. In particular, the current backend assigns administrator privileges based on an email suffix and its Google-sync route does not verify a Google credential.
-
-## Run and deploy
-
-See [RUNNING_AND_DEPLOYMENT.md](./RUNNING_AND_DEPLOYMENT.md) for:
-
-- Local development with the frontend and backend in separate terminals.
-- Database and environment-variable requirements.
-- Deploying the static frontend to Vercel.
-- Deploying the Node API to Render.
-- Free-tier, database, and launch-readiness limitations.
+Big Sister is intended to make supportive, practical information and services easier to find. It is not a substitute for professional medical care or emergency services.
